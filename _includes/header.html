@@ -1,0 +1,11 @@
+{% assign prog_nav = site.trips | where: "stato", "da-fare" %}
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">Le nostre strade</a>
+    <nav>
+      <a href="{{ '/' | relative_url }}#viaggi">Viaggi</a>
+      {% if prog_nav.size > 0 %}<a href="{{ '/' | relative_url }}#programma">Dove sogniamo di andare</a>{% endif %}
+      <a href="{{ '/' | relative_url }}#mappa">Mappa</a>
+    </nav>
+  </div>
+</header>

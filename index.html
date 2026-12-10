@@ -1,0 +1,111 @@
+---
+layout: default
+---
+{% assign tutti = site.trips | sort: 'date' | reverse %}
+{% assign fatti = tutti | where_exp: "t", "t.stato != 'da-fare'" %}
+{% assign prog = tutti | where: "stato", "da-fare" %}
+{% assign n_giorni = 0 %}{% assign n_tappe = 0 %}{% assign n_foto = 0 %}
+{% for t in fatti %}
+  {% assign fd0 = site.data.foto[t.slug] %}
+  {% assign n_giorni = n_giorni | plus: t.giorni %}
+  {% assign n_tappe = n_tappe | plus: t.tappe.size %}
+  {% assign n_foto = n_foto | plus: fd0.foto.size %}
+{% endfor %}
+{% assign img_base = '/assets/img/' | relative_url %}
+
+<header class="hero wrap">
+  <h1 class="rv">Le nostre <span>strade</span></h1>
+  <p class="lead rv" style="--d:.1s">I nostri viaggi on the road, ma non solo.</p>
+  <div class="stats rv" style="--d:.2s">
+    <div><b data-count="{{ fatti.size }}">{{ fatti.size }}</b><small>viaggi</small></div>
+    <div><b data-count="{{ n_giorni }}">{{ n_giorni }}</b><small>giorni</small></div>
+    <div><b data-count="{{ n_tappe }}">{{ n_tappe }}</b><small>tappe</small></div>
+    <div><b data-count="{{ n_foto }}">{{ n_foto }}</b><small>foto</small></div>
+  </div>
+</header>
+
+{% for riga in (0..1) %}
+<div class="marquee{% if riga == 1 %} rev{% endif %}" aria-label="Foto dei nostri viaggi">
+  <div class="mtrack">
+    {% for trip in fatti %}
+      {% assign par = forloop.index0 | modulo: 2 %}
+      {% if par == riga %}
+        {% assign fd = site.data.foto[trip.slug] %}
+        {% assign cnt = 0 %}
+        {% for f in fd.foto %}
+          {% assign m = forloop.index0 | modulo: 4 %}
+          {% if m == 0 and cnt < 10 %}
+            {% assign cnt = cnt | plus: 1 %}
+            <a href="{{ trip.url | relative_url }}" tabindex="-1"><img src="{{ img_base }}{{ trip.slug }}/{{ f.f | replace: '.jpg', '-t.jpg' }}" width="{{ f.w }}" height="{{ f.h2 }}" alt="{{ trip.title }}" loading="lazy" decoding="async"></a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+<section id="viaggi" class="sec wrap">
+  <h2 class="rv">I viaggi</h2>
+  <p class="sub2 rv">Dal più recente al più vecchio. Apri un viaggio per vedere le tappe, le foto e la strada fatta.</p>
+  <div class="cards">
+    {% for trip in fatti %}
+    {% assign fd = site.data.foto[trip.slug] %}
+    {% assign cf = false %}
+    {% for f in fd.foto %}{% if f.f == fd.cover %}{% assign cf = f %}{% endif %}{% endfor %}
+    <a class="tcard rv" href="{{ trip.url | relative_url }}" style="--c: {{ trip.accent }}; --d: {{ forloop.index0 | modulo: 3 | times: 0.08 }}s">
+      <div class="ph">
+        {% if cf %}
+        {% if cf.w > cf.h2 %}{% assign mx = cf.w %}{% else %}{% assign mx = cf.h2 %}{% endif %}
+        <img src="{{ img_base }}{{ trip.slug }}/{{ fd.cover | replace: '.jpg', '-t.jpg' }}" srcset="{{ img_base }}{{ trip.slug }}/{{ fd.cover | replace: '.jpg', '-t.jpg' }} {{ cf.w | times: 640 | divided_by: mx }}w, {{ img_base }}{{ trip.slug }}/{{ fd.cover }} {{ cf.w }}w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 600px" alt="" loading="lazy" decoding="async">
+        {% endif %}
+      </div>
+      <div class="tx">
+        <span class="yr">{{ trip.date | date: "%Y" }}</span>
+        <h3>{{ trip.title }}</h3>
+        <p class="pa">{{ trip.paese }}</p>
+        <p class="meta">{{ trip.giorni }} giorni · {{ trip.tappe.size }} tappe{% if fd.foto.size > 0 %} · {{ fd.foto.size }} foto{% endif %}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if prog.size > 0 %}
+<section id="programma" class="sec wrap">
+  <h2 class="rv">Dove sogniamo di andare</h2>
+  <p class="sub2 rv">Le strade che abbiamo in mente e non abbiamo ancora fatto.</p>
+  <div class="cards">
+    {% for trip in prog %}
+    <a class="tcard plan rv" href="{{ trip.url | relative_url }}" style="--c: {{ trip.accent | default: '#0071e3' }}">
+      <div class="tx">
+        <span class="yr">{% if trip.periodo_previsto %}{{ trip.periodo_previsto }}{% else %}Un sogno{% endif %}</span>
+        <h3>{{ trip.title }}</h3>
+        <p class="pa">{{ trip.paese }}</p>
+        <p class="meta">{{ trip.tappe.size }} tappe previste</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section id="mappa" class="sec wrap">
+  <h2 class="rv">Dove siamo stati</h2>
+  <p class="sub2 rv">Ogni punto è un viaggio. Toccalo per aprirlo.</p>
+  <div class="mapcard rv"><div id="world-map"></div></div>
+</section>
+
+<script>
+SN.ready(function () {
+  var WORLD = {{ site.data.mappe.mondo | jsonify }};
+  var TRIPS = [
+    {% for trip in fatti %}{% if trip.lat and trip.lon %}{% assign fd = site.data.foto[trip.slug] %}
+    { title: {{ trip.title | jsonify }}, url: {{ trip.url | relative_url | jsonify }}, paese: {{ trip.paese | jsonify }}, anno: {{ trip.date | date: "%Y" | jsonify }},
+      accent: {{ trip.accent | default: "#0071e3" | jsonify }}, lat: {{ trip.lat }}, lon: {{ trip.lon }},
+      img: {% if fd.cover %}{{ img_base | append: trip.slug | append: '/' | append: fd.cover | replace: '.jpg', '-t.jpg' | jsonify }}{% else %}null{% endif %} }{% unless forloop.last %},{% endunless %}
+    {% endif %}{% endfor %}
+  ];
+  SN.worldMap(document.getElementById('world-map'), WORLD, TRIPS);
+});
+</script>

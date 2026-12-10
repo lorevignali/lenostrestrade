@@ -1,0 +1,191 @@
+---
+layout: default
+---
+{% assign fd = site.data.foto[page.slug] %}
+{% assign mp = site.data.mappe[page.slug] %}
+{% assign base = '/assets/img/' | relative_url | append: page.slug | append: '/' %}
+{% assign progr = false %}{% if page.stato == 'da-fare' %}{% assign progr = true %}{% endif %}
+{% assign conmappa = false %}
+{% if progr %}
+  {% assign conmappa = true %}
+  {% for t in page.tappe %}{% unless t.lat %}{% assign conmappa = false %}{% endunless %}{% endfor %}
+  {% unless page.tappe.size > 0 %}{% assign conmappa = false %}{% endunless %}
+{% elsif fd.stops.size > 0 and mp %}
+  {% assign conmappa = true %}
+{% endif %}
+{% assign acc = page.accent | default: '#0071e3' %}
+
+<article style="--c: {{ acc }};">
+  <section class="thero">
+    {% if fd.cover %}<div class="bg" style="background-image:url('{{ base }}{{ fd.cover }}')"></div>{% endif %}
+    <div class="wrap in">
+      <a class="back" href="{{ '/' | relative_url }}#viaggi">‹ Tutti i viaggi</a>
+      {% if progr %}<br><span class="badge-plan">Dove sogniamo di andare{% if page.periodo_previsto %} · {{ page.periodo_previsto }}{% endif %}</span>{% endif %}
+      <p class="eyebrow">{{ page.paese }}{% unless progr %} · {{ page.date | date: "%Y" }}{% endunless %}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.sommario }}</p>
+      <div class="chips">
+        {% if page.giorni %}<span>{{ page.giorni }} giorni</span>{% endif %}
+        {% if page.tappe.size > 0 %}<span>{{ page.tappe.size }} tappe</span>{% endif %}
+        {% if fd.foto.size > 0 %}<span>{{ fd.foto.size }} foto</span>{% endif %}
+        {% if page.km %}<span>{{ page.km }} km</span>{% endif %}
+        {% if page.periodo and progr == false %}<span>{{ page.periodo }}</span>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {% if content contains 'NOTA:' %}
+    <div class="draft">{{ content }}</div>
+    {% elsif content != blank %}
+    <div class="intro" style="margin-top:34px;max-width:68ch;font-size:1.15rem;line-height:1.6">{{ content }}</div>
+    {% endif %}
+
+    <div class="tbody{% unless conmappa %} nomap{% endunless %}">
+      {% if conmappa %}
+      <aside class="side">
+        <div class="mapcard rv"><div id="route-{{ page.slug }}"></div></div>
+      </aside>
+      {% endif %}
+
+      <div class="story">
+        {% if page.tappe.size > 0 %}
+        <h2 class="h2 rv">{% if progr %}L'itinerario{% else %}Tappa per tappa{% endif %}</h2>
+        <ol class="thread" id="thread-{{ page.slug }}" style="margin-top:28px">
+          {% for t in page.tappe %}
+          <li id="tappa-{{ page.slug }}-{{ forloop.index0 }}" data-i="{{ forloop.index0 }}">
+            <span class="n">{{ forloop.index }}</span>
+            <div class="rv">
+              <span class="day">{% if t.giorno %}{{ t.giorno }}{% else %}Giorno {{ forloop.index }}{% endif %}</span>
+              <h3 class="place">{{ t.luogo }}</h3>
+              <p class="note">{{ t.nota }}</p>
+              <div class="gal"></div>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if page.posti and page.posti.size > 0 %}
+    <section class="block">
+      <h2 class="h2 rv">Posti da non perdere</h2>
+      <ul class="posti" style="margin-top:22px">
+        {% for p in page.posti %}
+        <li class="rv">
+          <span class="posto-tipo">{{ p.tipo }}</span>
+          <span class="posto-nome">{{ p.nome }}</span>
+          {% if p.nota %}<span class="posto-nota">{{ p.nota }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if page.consigli %}
+    <section class="block">
+      <h2 class="h2 rv">Consigli pratici</h2>
+      <ul class="consigli" style="margin-top:22px">{% for c in page.consigli %}<li class="rv">{{ c }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if page.budget %}
+    <section class="block">
+      <h2 class="h2 rv">Budget indicativo</h2>
+      <table class="budget-table" style="margin-top:22px">
+        <tr><th>Voce</th><th>Costo</th></tr>
+        {% for b in page.budget %}<tr><td>{{ b.voce }}</td><td>{{ b.importo }}</td></tr>{% endfor %}
+        <tr><td><b>Totale</b></td><td><b>{{ page.budget_totale }}</b></td></tr>
+      </table>
+    </section>
+    {% endif %}
+
+    {% unless progr %}
+    {% assign done = site.trips | where_exp: "t", "t.stato != 'da-fare'" | sort: 'date' | reverse %}
+    {% for t in done %}{% if t.slug == page.slug %}{% assign ix = forloop.index0 %}{% endif %}{% endfor %}
+    {% assign j1 = ix | plus: 1 %}{% assign j0 = ix | minus: 1 %}
+    {% assign altro1 = done[j1] %}
+    {% if ix > 0 %}{% assign altro0 = done[j0] %}{% else %}{% assign altro0 = false %}{% endif %}
+    {% if altro0 or altro1 %}
+    <section class="block">
+      <h2 class="h2 rv">Altri viaggi</h2>
+      <div class="next" style="margin-top:22px">
+        {% for o in (0..1) %}
+          {% if o == 0 %}{% assign alt = altro1 %}{% assign lab = 'Prima' %}{% else %}{% assign alt = altro0 %}{% assign lab = 'Dopo' %}{% endif %}
+          {% if alt %}
+          {% assign fa = site.data.foto[alt.slug] %}
+          <a class="tcard rv" href="{{ alt.url | relative_url }}" style="--c: {{ alt.accent }}">
+            <div class="ph">{% if fa.cover %}<img src="{{ '/assets/img/' | relative_url }}{{ alt.slug }}/{{ fa.cover | replace: '.jpg', '-t.jpg' }}" alt="" loading="lazy" decoding="async">{% endif %}</div>
+            <span class="lab">{{ lab }}</span>
+            <div class="tx"><span class="yr">{{ alt.date | date: "%Y" }}</span><h3>{{ alt.title }}</h3><p class="pa">{{ alt.paese }}</p></div>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% endunless %}
+  </div>
+</article>
+
+<script>
+SN.ready(function () {
+  var SLUG = {{ page.slug | jsonify }}, BASE = {{ base | jsonify }}, ACC = {{ acc | jsonify }};
+  var D = {{ fd | jsonify }} || { foto: [], stops: [], track: [] };
+  var NAMES = {{ page.tappe | map: 'luogo' | jsonify }};
+  var DAYS = {{ page.tappe | map: 'giorno' | jsonify }};
+  var PLAN = {% if progr %}true{% else %}false{% endif %};
+  var STOPS = D.stops || [];
+  {% if progr %}STOPS = [{% for t in page.tappe %}{% if t.lat %}[{{ t.lat }}, {{ t.lon }}]{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}];{% endif %}
+  var MAPDATA = {{ mp | jsonify }};
+  var MAPURL = {{ '/assets/maps/mondo-dettaglio.json' | relative_url | jsonify }};
+
+  function thumb(f) { return f.replace('.jpg', '-t.jpg'); }
+  function src(f, small) {
+    if (window.IMGMAP) return IMGMAP[BASE + thumb(f)] || '';
+    return BASE + (small ? thumb(f) : f);
+  }
+  function srcset(ph) {
+    if (window.IMGMAP) return '';
+    var mx = Math.max(ph.w, ph.h2), tw = Math.round(ph.w * 640 / mx);
+    return BASE + thumb(ph.f) + ' ' + tw + 'w, ' + BASE + ph.f + ' ' + ph.w + 'w';
+  }
+
+  var foto = (D.foto || []);
+  if (window.IMGMAP) foto = foto.filter(function (f) { return IMGMAP[BASE + thumb(f.f)]; });
+  var list = foto.map(function (f) {
+    var t = f.t, nm = NAMES[t] || '';
+    return { src: src(f.f, false), cap: nm + '<small>' + f.g + ', ' + f.h + '</small>' };
+  });
+  var items = [].slice.call(document.querySelectorAll('#thread-' + SLUG + ' > li'));
+
+  /* foto di ogni tappa */
+  items.forEach(function (li, i) {
+    var ph = foto.filter(function (f) { return f.t === i; });
+    var gal = li.querySelector('.gal');
+    if (!ph.length) { gal.remove(); return; }
+    SN.gallery(gal, ph, src, srcset, function (p) { SN.lightbox(list, foto.indexOf(p)); });
+  });
+
+  /* mappa */
+  var ctl = null;
+  function build(M) {
+    var el = document.getElementById('route-' + SLUG); if (!el || !M) return;
+    ctl = SN.tripMap(el, M, {
+      stops: STOPS, track: PLAN ? [] : D.track, names: NAMES, accent: ACC,
+      onPin: function (i) { var li = items[i]; if (li) { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.classList.add('flashing'); setTimeout(function () { li.classList.remove('flashing'); }, 1600); } }
+    });
+    if (ctl && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { var i = +e.target.getAttribute('data-i'); items.forEach(function (x) { x.classList.toggle('act', x === e.target); }); ctl.setActive(i); } });
+      }, { rootMargin: '-38% 0px -55% 0px' });
+      items.forEach(function (li) { io.observe(li); });
+    }
+  }
+  if (STOPS.length) {
+    if (MAPDATA) build(MAPDATA);
+    else if (window.fetch) fetch(MAPURL).then(function (r) { return r.json(); }).then(build).catch(function () {});
+  }
+});
+</script>

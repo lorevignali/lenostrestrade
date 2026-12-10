@@ -1,0 +1,35 @@
+title: "Le nostre strade"
+tagline: "I nostri viaggi on the road, ma non solo"
+description: >-
+  Itinerari, tappe e consigli pratici dai nostri viaggi on the road:
+  percorsi reali, tempi, budget e mappe, per chi vuole rifarli o prendere ispirazione.
+author: "Lorenzo Vignali"
+url: "https://lorevignali.github.io"
+baseurl: "/lenostrestrade"
+
+# Collezione dei viaggi: ogni file in _trips/ diventa una pagina /viaggi/slug/
+collections:
+  trips:
+    output: true
+    permalink: /viaggi/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: "trips"
+    values:
+      layout: "trip"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
