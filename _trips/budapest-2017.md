@@ -12,18 +12,23 @@ tappe:
   - giorno: "12 maggio, pomeriggio/sera"
     luogo: "Centro di Budapest, lungo il Danubio"
     nota: "Arrivo e prima serata in centro."
+    posti: ["Ponte delle Catene", "Lungodanubio"]
   - giorno: "13 maggio, mattina"
     luogo: "Zona Parlamento e Danubio"
     nota: "Mattinata tra Pest e il fiume."
+    posti: ["Parlamento", "Lungodanubio di Pest"]
   - giorno: "13 maggio, pomeriggio"
     luogo: "Piazza degli Eroi / Városliget"
     nota: "Parco cittadino."
+    posti: ["Piazza degli Eroi", "Parco Városliget"]
   - giorno: "13 maggio, sera"
     luogo: "Ponte sul Danubio e lungofiume"
     nota: "Serata di foto notturne con la città illuminata."
+    posti: ["Ponte delle Catene illuminato", "Lungofiume"]
   - giorno: "14 maggio"
     luogo: "Zona collina Gellért e Danubio"
     nota: "Ultima giornata intera, 36 foto."
+    posti: ["Collina Gellért", "Cittadella"]
 posti: []
 consigli:
   - "CONSIGLIO DA AGGIUNGERE"

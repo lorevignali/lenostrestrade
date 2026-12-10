@@ -12,18 +12,23 @@ tappe:
   - giorno: "14 agosto"
     luogo: "King's Cross, Westminster e Kensington"
     nota: "Arrivo, Big Ben e giro serale in zona Kensington."
+    posti: ["Stazione di King's Cross", "Big Ben", "Kensington"]
   - giorno: "15 agosto"
     luogo: "Westminster, Shepherd's Bush, Tamigi e Soho"
     nota: "Giornata piena, con sera tra Tamigi e Soho."
+    posti: ["Westminster", "Tamigi", "Soho"]
   - giorno: "16 agosto"
     luogo: "Hyde Park, Kensington e Marylebone"
     nota: "Giro mattutino e serata a Marylebone/Fitzrovia."
+    posti: ["Hyde Park", "Marylebone"]
   - giorno: "17 agosto"
     luogo: "Greenwich"
     nota: "Mezzogiorno a Greenwich, poi Westminster e Soho."
+    posti: ["Greenwich Park"]
   - giorno: "18 agosto"
     luogo: "Tamigi e Primrose Hill"
     nota: "Ultima mattina sul Tamigi, poi Primrose Hill e partenza."
+    posti: ["Tamigi", "Primrose Hill"]
 posti: []
 consigli:
   - "CONSIGLIO DA AGGIUNGERE"

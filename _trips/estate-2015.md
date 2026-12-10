@@ -12,24 +12,31 @@ tappe:
   - giorno: "6-10 agosto"
     luogo: "Berlino"
     nota: "Kurfürstendamm, Porta di Brandeburgo, Potsdamer Platz, centro; l'8 giornata piena."
+    posti: ["Kurfürstendamm", "Porta di Brandeburgo", "Potsdamer Platz"]
   - giorno: "9 agosto, pomeriggio"
     luogo: "Olympiastadion, Berlino"
     nota: "Visita allo stadio olimpico."
+    posti: ["Olympiastadion"]
   - giorno: "10 agosto, sera"
     luogo: "Aeroporto di Amsterdam-Schiphol"
     nota: "Arrivo ad Amsterdam."
+    posti: ["Aeroporto di Schiphol"]
   - giorno: "11-13 agosto"
     luogo: "Amsterdam"
     nota: "Centro e canali; sera del 12 di nuovo in città."
+    posti: ["Canali", "Centro storico"]
   - giorno: "12 agosto, pomeriggio"
     luogo: "L'Aia"
     nota: "Giornata fuori città."
+    posti: ["Centro dell'Aia"]
   - giorno: "13 agosto, tarda mattinata"
     luogo: "Amsterdam ArenA"
     nota: "Lo stadio dell'Ajax."
+    posti: ["Johan Cruijff ArenA"]
   - giorno: "13-15 agosto"
     luogo: "Bruxelles"
     nota: "Grand-Place e centro il 13 sera; giornata piena il 14."
+    posti: ["Grand-Place", "Centro storico"]
   - giorno: "15 agosto"
     luogo: "Charleroi"
     nota: "Ultima sosta, in serata."

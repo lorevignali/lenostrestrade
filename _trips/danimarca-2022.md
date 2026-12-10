@@ -12,21 +12,27 @@ tappe:
   - giorno: "23 aprile, sera"
     luogo: "Dintorni di Vejle"
     nota: "Prima sera in zona Vejle."
+    posti: ["Fiordo di Vejle"]
   - giorno: "24 aprile, mattina"
     luogo: "Billund"
     nota: "Mattina a Billund, 72 foto."
+    posti: ["LEGO House", "Centro di Billund"]
   - giorno: "24 aprile, pomeriggio"
     luogo: "Ribe"
     nota: "La città più antica di Danimarca."
+    posti: ["Cattedrale di Ribe", "Centro storico"]
   - giorno: "24 aprile, tardo pomeriggio"
     luogo: "Esbjerg e costa del Mare del Nord"
     nota: "Soste lungo la costa verso Esbjerg."
+    posti: ["Mare del Nord", "Esbjerg"]
   - giorno: "25 aprile"
     luogo: "Legoland, Billund"
     nota: "Giornata intera al parco: 212 foto."
+    posti: ["Legoland", "Miniland"]
   - giorno: "26 aprile"
     luogo: "Billund"
     nota: "Ultima foto a mezzogiorno prima della partenza."
+    posti: ["LEGO House"]
 posti:
   - tipo: "Spot"
     nome: "Legoland, Billund"

@@ -13,36 +13,46 @@ tappe:
   - giorno: "4 aprile, mattina/pranzo"
     luogo: "Menton"
     nota: "Primo ingresso in Costa Azzurra dopo il confine."
+    posti: ["Centro storico", "Lungomare"]
   - giorno: "4 aprile, pomeriggio"
     luogo: "Èze"
     nota: "Il borgo medievale a picco sul mare."
+    posti: ["Borgo medievale"]
   - giorno: "4 aprile, pomeriggio"
     luogo: "Villefranche-sur-Mer"
     nota: "Passeggiata sul lungomare."
+    posti: ["Lungomare", "Porto"]
   - giorno: "4 aprile, sera"
     luogo: "Antibes"
     nota: "Cena in centro."
+    posti: ["Centro storico", "Port Vauban"]
   - giorno: "4 aprile, notte"
     luogo: "Cannes"
     nota: "Base per due notti; passeggiata serale sulla Croisette."
+    posti: ["Croisette", "Palais des Festivals"]
   - giorno: "5 aprile (Pasqua), giorno"
     luogo: "Saint-Tropez"
     nota: "Giornata intera nel borgo e sul porto."
+    posti: ["Porto", "Place des Lices"]
   - giorno: "5 aprile, primo pomeriggio"
     luogo: "Penisola di Saint-Tropez (spiagge)"
     nota: "Dopo il borgo, giro lungo la costa."
+    posti: ["Spiagge della penisola"]
   - giorno: "5 aprile, tardo pomeriggio"
     luogo: "Le Muy / Roquebrune-sur-Argens"
     nota: "Sosta di passaggio nell'entroterra del Var, sulla strada del ritorno verso Antibes — da confermare."
   - giorno: "5 aprile, sera"
     luogo: "Antibes"
     nota: "Di nuovo qui per cena."
+    posti: ["Centro storico"]
   - giorno: "6 aprile (Lunedì dell'Angelo), mattina"
     luogo: "Nizza"
     nota: "Passeggiata sulla Promenade des Anglais e nel centro storico."
+    posti: ["Promenade des Anglais", "Città vecchia"]
   - giorno: "6 aprile, pomeriggio"
     luogo: "Monaco / Monte-Carlo"
     nota: "Ultima tappa del giro prima del rientro."
+    posti: ["Casinò di Monte-Carlo", "Porto"]
 posti:
   - tipo: "Spot"
     nome: "Borgo di Èze"

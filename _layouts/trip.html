@@ -59,6 +59,7 @@ layout: default
               <span class="day">{% if t.giorno %}{{ t.giorno }}{% else %}Giorno {{ forloop.index }}{% endif %}</span>
               <h3 class="place">{{ t.luogo }}</h3>
               <p class="note">{{ t.nota }}</p>
+              {% if t.posti and t.posti.size > 0 %}<p class="note" style="margin-top:8px"><b>Visto:</b> {{ t.posti | join: ', ' }}</p>{% endif %}
               <div class="gal"></div>
             </div>
           </li>
@@ -67,28 +68,6 @@ layout: default
         {% endif %}
       </div>
     </div>
-
-    {% if page.posti and page.posti.size > 0 %}
-    <section class="block">
-      <h2 class="h2 rv">Posti da non perdere</h2>
-      <ul class="posti" style="margin-top:22px">
-        {% for p in page.posti %}
-        <li class="rv">
-          <span class="posto-tipo">{{ p.tipo }}</span>
-          <span class="posto-nome">{{ p.nome }}</span>
-          {% if p.nota %}<span class="posto-nota">{{ p.nota }}</span>{% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-
-    {% if page.consigli %}
-    <section class="block">
-      <h2 class="h2 rv">Consigli pratici</h2>
-      <ul class="consigli" style="margin-top:22px">{% for c in page.consigli %}<li class="rv">{{ c }}</li>{% endfor %}</ul>
-    </section>
-    {% endif %}
 
     {% if page.budget %}
     <section class="block">

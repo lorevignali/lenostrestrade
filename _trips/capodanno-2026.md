@@ -13,42 +13,55 @@ tappe:
   - giorno: "31 dicembre, mattina"
     luogo: "Passo del Gottardo"
     nota: "Valico alpino sulla strada verso Zurigo, dopo la sosta nell'area di Como/Ticino."
+    posti: ["Passo del Gottardo"]
   - giorno: "31 dicembre, pomeriggio"
     luogo: "Zurigo"
     nota: "Giro in centro lungo la Limmat."
+    posti: ["Fiume Limmat", "Centro storico"]
   - giorno: "31 dicembre, tardo pomeriggio"
     luogo: "Villingen im Schwarzwald"
     nota: "Sosta breve di passaggio, foto a una delle porte medievali della città vecchia."
+    posti: ["Porta medievale", "Città vecchia"]
   - giorno: "31 dicembre, sera"
     luogo: "Friburgo in Brisgovia"
     nota: "Martinstor illuminata di notte, cena e dopocena con birra Rothaus da L'Osteria. Rientro a dormire a Villingen-Schwenningen."
+    posti: ["Martinstor", "L'Osteria"]
   - giorno: "1 gennaio, mattina"
     luogo: "Triberg im Schwarzwald"
     nota: "Dopo la colazione a Villingen-Schwenningen: cascate di Triberg e il negozio dei grandi orologi a cucù."
+    posti: ["Cascate di Triberg", "Negozio dei cucù"]
   - giorno: "1 gennaio, pranzo"
     luogo: "Colmar, Francia"
     nota: "Centro storico dell'Alsazia."
+    posti: ["Centro storico di Colmar", "Petite Venise"]
   - giorno: "1 gennaio, pomeriggio"
     luogo: "Riquewihr, Francia"
     nota: "Borgo colorato sulla strada dei vini d'Alsazia, vicino a Colmar."
+    posti: ["Borgo di Riquewihr", "Strada dei vini d'Alsazia"]
   - giorno: "1 gennaio, tardo pomeriggio"
     luogo: "Strasburgo, Francia"
     nota: "Tappa serale in centro."
+    posti: ["Centro storico", "Petite France", "Cattedrale"]
   - giorno: "1 gennaio, sera"
     luogo: "Gengenbach (Foresta Nera)"
     nota: "Il municipio con il celebre calendario dell'Avvento gigante, sulla via del ritorno a Villingen-Schwenningen."
+    posti: ["Municipio con il calendario dell'Avvento"]
   - giorno: "2 gennaio, mattina"
     luogo: "Costanza (Konstanz)"
     nota: "Passeggiata sul Lago di Costanza."
+    posti: ["Lago di Costanza", "Porto"]
   - giorno: "2 gennaio, primo pomeriggio"
     luogo: "Rorschach (Svizzera)"
     nota: "Breve sosta sul lago di Costanza."
+    posti: ["Lago di Costanza", "Porto di Rorschach"]
   - giorno: "2 gennaio, pomeriggio"
     luogo: "Vaduz, Liechtenstein"
     nota: "Ultima tappa del giro, 24 foto."
+    posti: ["Castello di Vaduz", "Centro di Vaduz"]
   - giorno: "2 gennaio, sera"
     luogo: "Rientro attraverso i passi svizzeri"
     nota: "Ultime foto vicino a Splügen, sulla via del ritorno verso l'Italia."
+    posti: ["Passo dello Spluga"]
 posti:
   - tipo: "Spot"
     nome: "Porta medievale di Villingen"
