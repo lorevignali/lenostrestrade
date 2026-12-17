@@ -1,0 +1,58 @@
+---
+layout: default
+title: "Dove sogniamo di andare"
+permalink: /sogni/
+---
+{% assign prog = site.trips | where: "stato", "da-fare" | sort: "title" %}
+<header class="wrap sg-head">
+  <h1 class="rv">Dove sogniamo di andare</h1>
+  <p class="sub2 rv">Le strade che abbiamo in mente e non abbiamo ancora fatto. Un elenco da cui prendere spunto quando ci sono giorni liberi.</p>
+</header>
+
+{% if prog.size > 0 %}
+<section class="wrap sg-map">
+  <div class="mapcard rv"><div id="sogni-map"></div></div>
+</section>
+
+<section class="wrap sg-list">
+  <div class="chips" role="group" aria-label="Filtra per come arrivare">
+    <button type="button" class="chip on" data-f="">Tutte <small>{{ prog.size }}</small></button>
+    {% assign tipi = prog | map: "come" | uniq %}
+    {% for tp in tipi %}{% if tp %}{% assign nt = prog | where: "come", tp %}<button type="button" class="chip" data-f="{{ tp }}">{{ tp }} <small>{{ nt.size }}</small></button>{% endif %}{% endfor %}
+  </div>
+  <div class="dgrid">
+    {% for trip in prog %}
+    <a class="dcard rv" href="{{ trip.url | relative_url }}" data-come="{{ trip.come }}" style="--c: {{ trip.accent | default: '#0071e3' }}">
+      <span class="dtag">{{ trip.come | default: "Un sogno" }}</span>
+      <h3>{{ trip.title }}</h3>
+      <p class="pa">{{ trip.paese }}</p>
+      {% if trip.sommario %}<p class="ds">{{ trip.sommario }}</p>{% endif %}
+      {% if trip.tappe.size > 0 %}<p class="dl">{% for t in trip.tappe %}<span>{{ t.luogo }}</span>{% endfor %}</p>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<script>
+SN.ready(function () {
+  var WORLD = {{ site.data.mappe.mondo | jsonify }};
+  var TRIPS = [
+    {% for trip in prog %}{% if trip.lat and trip.lon %}
+    { title: {{ trip.title | jsonify }}, url: {{ trip.url | relative_url | jsonify }}, paese: {{ trip.paese | jsonify }}, anno: {{ trip.come | default: "Un sogno" | jsonify }},
+      accent: {{ trip.accent | default: "#0071e3" | jsonify }}, lat: {{ trip.lat }}, lon: {{ trip.lon }}, img: null }{% unless forloop.last %},{% endunless %}
+    {% endif %}{% endfor %}
+  ];
+  SN.worldMap(document.getElementById('sogni-map'), WORLD, TRIPS, { bounds: [[-40, -160], [70, 150]], padding: [10, 10], maxZoom: 7, labels: false });
+  var chips = document.querySelectorAll('.chip'), cards = document.querySelectorAll('.dcard');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.toggle('on', x === c); });
+      var f = c.getAttribute('data-f');
+      cards.forEach(function (d) { d.hidden = !!f && d.getAttribute('data-come') !== f; });
+    });
+  });
+});
+</script>
+{% else %}
+<section class="wrap sg-list"><p class="sub2">Per ora nessuna meta in elenco.</p></section>
+{% endif %}

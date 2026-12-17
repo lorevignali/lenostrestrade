@@ -73,20 +73,13 @@ layout: default
 
 {% if prog.size > 0 %}
 <section id="programma" class="sec wrap">
-  <h2 class="rv">Dove sogniamo di andare</h2>
-  <p class="sub2 rv">Le strade che abbiamo in mente e non abbiamo ancora fatto.</p>
-  <div class="cards">
-    {% for trip in prog %}
-    <a class="tcard plan rv" href="{{ trip.url | relative_url }}" style="--c: {{ trip.accent | default: '#0071e3' }}">
-      <div class="tx">
-        <span class="yr">{% if trip.periodo_previsto %}{{ trip.periodo_previsto }}{% else %}Un sogno{% endif %}</span>
-        <h3>{{ trip.title }}</h3>
-        <p class="pa">{{ trip.paese }}</p>
-        <p class="meta">{{ trip.tappe.size }} tappe previste</p>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
+  <a class="sogni-teaser rv" href="{{ '/sogni/' | relative_url }}">
+    <div>
+      <h2>Dove sogniamo di andare</h2>
+      <p>{{ prog.size }} mete da cui prendere spunto, con mappa e cose da vedere.</p>
+    </div>
+    <b>Apri l'elenco</b>
+  </a>
 </section>
 {% endif %}
 

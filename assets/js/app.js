@@ -108,8 +108,9 @@
   SN.km = km;
 
   /* mappa del mondo (home) */
-  SN.worldMap = function (el, M, trips) {
-    var map = SN.baseMap(el, M, { bounds: [[-42, -125], [64, 60]], padding: [10, 10], maxZoom: 6, minZoom: 1, labels: false });
+  SN.worldMap = function (el, M, trips, o) {
+    o = o || {};
+    var map = SN.baseMap(el, M, { bounds: o.bounds || [[-42, -125], [64, 60]], padding: o.padding || [10, 10], maxZoom: o.maxZoom || 6, minZoom: 1, labels: !!o.labels });
     trips.forEach(function (t) {
       var m = L.marker([t.lat, t.lon], { icon: L.divIcon({ className: 'pin wpin', html: '<span style="--c:' + t.accent + '"></span>', iconSize: [16, 16] }) }).addTo(map);
       m.bindPopup('<a class="pop" href="' + t.url + '">' + (t.img ? '<img src="' + t.img + '" alt="">' : '') + '<div><b>' + t.title + '</b><small>' + t.paese + ' · ' + t.anno + '</small></div></a>', { closeButton: true, autoPanPadding: [20, 20] });
@@ -132,6 +133,12 @@
     if (!near.length) return null;
     var map = SN.baseMap(el, M, { bounds: L.latLngBounds(near), padding: [46, 46], maxZoom: near.length < 2 ? 9 : 12 });
     el.style.setProperty('--c', T.accent);
+    var allB = L.latLngBounds(near);
+    if (T.follow) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mapall'; bt.textContent = 'Tutto l\'itinerario';
+      el.appendChild(bt); L.DomEvent.disableClickPropagation(bt);
+      bt.addEventListener('click', function () { map.flyToBounds(allB, { padding: [46, 46], maxZoom: near.length < 2 ? 9 : 12, duration: 0.8 }); });
+    }
     if (T.track && T.track.length > 1) L.polyline(T.track, { className: 'track', interactive: false }).addTo(map);
     var segs = [];
     for (var k = 1; k < s.length; k++) {
@@ -168,6 +175,11 @@
         if (i === act) return;
         if (act >= 0 && pins[act]) { var o = pins[act].getElement(); if (o) o.classList.remove('on'); }
         act = i; var e = pins[i] && pins[i].getElement(); if (e) e.classList.add('on');
+        if (T.follow) {
+          var dn = 1e9; s.forEach(function (q, j) { if (j !== i) dn = Math.min(dn, km(s[i], q)); });
+          map.flyTo(s[i], dn < 8 ? 14 : dn < 40 ? 12 : 10, { animate: !reduce, duration: 0.9 });
+          return;
+        }
         var b = map.getBounds().pad(-0.12); if (!b.contains(s[i])) map.panTo(s[i], { animate: !reduce, duration: 0.8 });
       },
       invalidate: function () { map.invalidateSize(); }

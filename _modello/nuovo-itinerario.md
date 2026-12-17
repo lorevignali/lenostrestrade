@@ -6,6 +6,7 @@
 title: "Islanda"
 stato: "da-fare"
 periodo_previsto: "Estate 2027"
+come: "In aereo"   # es. "In auto", "In aereo": serve per i filtri nella pagina dei sogni
 date: 2027-07-01
 paese: "Islanda"
 accent: "#0f766e"

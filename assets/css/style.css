@@ -228,3 +228,32 @@ dialog.lb[open]{display:grid;place-items:center;animation:lbin .35s cubic-bezier
   .mtrack{animation:none}.thero .bg{transform:scale(1.04)}
   .tcard,.tcard .ph img,.gal img,.pin span{transition:none}
 }
+
+/* ---------- pagina "Dove sogniamo di andare" ---------- */
+.sg-head{padding-top:clamp(48px,8vw,100px)}
+.sg-head h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+.sg-head .sub2{color:var(--mute);margin-top:14px;font-size:1.15rem;max-width:52ch}
+.sg-map{margin-top:34px}
+#sogni-map{height:clamp(300px,46vw,520px)}
+.sg-list{margin-top:34px;padding-bottom:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.92rem;font-weight:600;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:background .2s,color .2s}
+.chip small{opacity:.6;margin-left:4px;font-weight:500}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}
+.dcard{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:22px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);text-decoration:none;color:var(--text);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;min-width:0}
+.dcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.dcard[hidden]{display:none}
+.dtag{align-self:flex-start;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.dcard h3{font-size:1.35rem;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-top:6px;text-wrap:balance}
+.dcard .pa{color:var(--mute);font-size:.92rem}
+.dcard .ds{font-size:.95rem;line-height:1.45;margin-top:4px}
+.dcard .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dcard .dl span{font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.sogni-teaser{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:clamp(24px,4vw,40px);border-radius:var(--r);background:linear-gradient(135deg,#0071e3,#7a5cff 60%,#ff5e8a);color:#fff;text-decoration:none;margin-top:34px}
+.sogni-teaser h2{font-size:clamp(1.8rem,4.6vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.sogni-teaser p{opacity:.9;margin-top:8px;max-width:44ch}
+.sogni-teaser b{font-size:.95rem;font-weight:600;padding:11px 20px;border-radius:99px;background:#fff;color:#111;white-space:nowrap}
+.thread .mv{display:block;width:fit-content;font-size:.8rem;font-weight:500;color:var(--mute);background:var(--soft);padding:4px 11px;border-radius:99px;margin-bottom:10px}
+
+.mapall{position:absolute;top:12px;right:12px;z-index:800;font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:#111;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
